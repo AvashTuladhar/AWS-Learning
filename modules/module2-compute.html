@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 2: EC2 & Compute | AWS SAA-C03</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .topic-section {
+            margin-bottom: 2rem;
+            border-left: 3px solid #333;
+            padding-left: 1.5rem;
+        }
+
+        .topic-section h3 {
+            color: var(--accent-color);
+        }
+
+        .key-takeaway {
+            background: rgba(0, 161, 201, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            border: 1px solid var(--accent-color);
+        }
+
+        .completed-topic {
+            opacity: 0.6;
+        }
+
+        .checkbox-wrapper {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .navigation-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4rem;
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+        }
+
+        .nav-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary-color);
+        }
+
+        /* Table Style */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        th,
+        td {
+            border: 1px solid #444;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #333;
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+
+<body data-module-id="module2">
+
+    <nav class="sidebar">
+        <div class="logo">
+            <span>Serverless</span>Mentor
+        </div>
+        <ul class="nav-links">
+            <li><a href="../index.html">Dashboard</a></li>
+            <li><a href="module1-security.html">1. IAM & Security</a></li>
+            <li><a href="module2-compute.html" class="active">2. EC2 & Compute</a></li>
+            <li><a href="module3-storage.html">3. Storage</a></li>
+            <li><a href="module4-databases.html">4. Databases</a></li>
+            <li><a href="module5-networking.html">5. VPC & Networking</a></li>
+            <li><a href="module6-ha-scaling.html">6. HA & Scaling</a></li>
+            <li><a href="module7-serverless.html">7. Serverless</a></li>
+            <li><a href="module8-management.html">8. Management</a></li>
+            <li><a href="module9-architecture.html">9. Architecture</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <header>
+            <h1>Module 2: EC2 & Compute</h1>
+            <p>Elastic Compute Cloud: The workhorse of the cloud.</p>
+        </header>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="ec2-types">
+                <h3>1. EC2 Instance Types & Purchasing Options</h3>
+            </label>
+            <p>Know your instance families (Mnemonics: "FIGHT DR MC PX"):</p>
+            <ul>
+                <li><strong>General Purpose (T, M):</strong> Balanced resources (Web servers).</li>
+                <li><strong>Compute Optimized (C):</strong> High performance processors (Batch processing, Gaming).</li>
+                <li><strong>Memory Optimized (R, X):</strong> High RAM (Databases, Cache).</li>
+            </ul>
+            <div class="key-takeaway">
+                <strong>Purchasing Options:</strong><br>
+                - <strong>On-Demand:</strong> Pay/second. No commitment.<br>
+                - <strong>Reserved (RI):</strong> 1 or 3 yr commitment. Up to 72% off.<br>
+                - <strong>Savings Plans:</strong> Commit to $ usage/hour. Most flexible.<br>
+                - <strong>Spot Instances:</strong> Up to 90% off, but can be interrupted with 2 mins notice.<br>
+                - <strong>Dedicated Hosts:</strong> Physical server for licensing compliance.
+            </div>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="ebs">
+                <h3>2. EBS (Elastic Block Store)</h3>
+            </label>
+            <p>Network drive attached to instances. Locked to an Availability Zone (AZ).</p>
+            <table>
+                <tr>
+                    <th>Type</th>
+                    <th>Use Case</th>
+                </tr>
+                <tr>
+                    <td><strong>gp3/gp2</strong> (General Purpose SSD)</td>
+                    <td>Boot volumes, dev/test, low-latency apps.</td>
+                </tr>
+                <tr>
+                    <td><strong>io2/io1</strong> (Provisioned IOPS SSD)</td>
+                    <td>Critical DBs, >16,000 IOPS needed.</td>
+                </tr>
+                <tr>
+                    <td><strong>st1</strong> (Throughput Optimized HDD)</td>
+                    <td>Big Data, Data Warehousing, Log processing.</td>
+                </tr>
+                <tr>
+                    <td><strong>sc1</strong> (Cold HDD)</td>
+                    <td>Infrequently accessed data. Lowest cost.</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="ami">
+                <h3>3. AMIs (Amazon Machine Images)</h3>
+            </label>
+            <p>Templates to launch instances. Includes OS, App Server, Applications.</p>
+            <p>Can be Public, Private (your own text), or Marketplace (Vendor).</p>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="placement">
+                <h3>4. Placement Groups</h3>
+            </label>
+            <ul>
+                <li><strong>Cluster:</strong> Low latency, single AZ. Great for HPC.</li>
+                <li><strong>Spread:</strong> Spread across hardware. Max 7 instances per AZ. Critical apps.</li>
+                <li><strong>Partition:</strong> Spread across partitions (racks). Hadoop/Cassandra.</li>
+            </ul>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="userdata">
+                <h3>5. EC2 User Data & Meta Data</h3>
+            </label>
+            <p><strong>User Data:</strong> Bootstrap script run <em>once</em> at first boot (install patches, software).
+            </p>
+            <p><strong>Meta Data:</strong> Info about the instance (IP, AMI ID, type). Accessible at
+                `http://169.254.169.254/latest/meta-data`.</p>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="elb">
+                <h3>6. Elastic Load Balancers (ELB)</h3>
+            </label>
+            <ul>
+                <li><strong>ALB (Application LB):</strong> Layer 7 (HTTP/S). Routing based on path, host, query string.
+                    Good for Microservices & Containers.</li>
+                <li><strong>NLB (Network LB):</strong> Layer 4 (TCP/UDP). Ultra-high performance. Static IP.</li>
+                <li><strong>GLB (Gateway LB):</strong> Layer 3. Use for 3rd party firewalls/IDS inspection. GENEVE
+                    protocol.</li>
+            </ul>
+        </section>
+
+        <div class="navigation-footer">
+            <a href="module1-security.html" class="nav-btn">← Previous Module</a>
+            <a href="module3-storage.html" class="nav-btn">Next Module: Storage →</a>
+        </div>
+
+    </main>
+
+    <script src="../js/app.js"></script>
+</body>
+
+</html>

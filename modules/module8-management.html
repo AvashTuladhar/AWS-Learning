@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 8: Management | AWS SAA-C03</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .topic-section {
+            margin-bottom: 2rem;
+            border-left: 3px solid #333;
+            padding-left: 1.5rem;
+        }
+
+        .topic-section h3 {
+            color: var(--accent-color);
+        }
+
+        .key-takeaway {
+            background: rgba(0, 161, 201, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            border: 1px solid var(--accent-color);
+        }
+
+        .completed-topic {
+            opacity: 0.6;
+        }
+
+        .checkbox-wrapper {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .navigation-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4rem;
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+        }
+
+        .nav-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary-color);
+        }
+
+        /* Comparison Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        th,
+        td {
+            border: 1px solid #444;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #333;
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+
+<body data-module-id="module8">
+
+    <nav class="sidebar">
+        <div class="logo">
+            <span>Serverless</span>Mentor
+        </div>
+        <ul class="nav-links">
+            <li><a href="../index.html">Dashboard</a></li>
+            <li><a href="module1-security.html">1. IAM & Security</a></li>
+            <li><a href="module2-compute.html">2. EC2 & Compute</a></li>
+            <li><a href="module3-storage.html">3. Storage</a></li>
+            <li><a href="module4-databases.html">4. Databases</a></li>
+            <li><a href="module5-networking.html">5. VPC & Networking</a></li>
+            <li><a href="module6-ha-scaling.html">6. HA & Scaling</a></li>
+            <li><a href="module7-serverless.html">7. Serverless</a></li>
+            <li><a href="module8-management.html" class="active">8. Management</a></li>
+            <li><a href="module9-architecture.html">9. Architecture</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <header>
+            <h1>Module 8: Analytics & Management</h1>
+            <p>Observability, auditing, and cost optimization.</p>
+        </header>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="cw-ct">
+                <h3>1. CloudWatch vs CloudTrail</h3>
+            </label>
+            <table>
+                <tr>
+                    <th>CloudWatch (Performance)</th>
+                    <th>CloudTrail (Auditing)</th>
+                </tr>
+                <tr>
+                    <td>Metrics (CPU, Network)</td>
+                    <td>API Calls (Who did what?)</td>
+                </tr>
+                <tr>
+                    <td>Logs (App logs, Lambda logs)</td>
+                    <td>History of changes</td>
+                </tr>
+                <tr>
+                    <td>Alarms (Notify SNS if High CPU)</td>
+                    <td>Security Forensic</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="eventbridge">
+                <h3>2. Amazon EventBridge (formerly CloudWatch Events)</h3>
+            </label>
+            <p>Serverless event bus. Connects apps using data from your apps, SaaS apps, and AWS services.</p>
+            <p>Use for: Scheduled tasks (Cron), or triggering Lambda on State Changes (e.g., EC2 State Change).</p>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="config">
+                <h3>3. AWS Config</h3>
+            </label>
+            <p>Assess, audit, and evaluate configurations of your resources.</p>
+            <p>Use it for compliance: "Is SSH (port 22) open to the world?" -> If yes, Auto-Remediate (close port).</p>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="ssm">
+                <h3>4. Systems Manager (SSM)</h3>
+            </label>
+            <ul>
+                <li><strong>Parameter Store:</strong> Securely store secrets/conf.</li>
+                <li><strong>Session Manager:</strong> SSH into EC2 without opening port 22.</li>
+                <li><strong>Patch Manager:</strong> Automate OS patching.</li>
+            </ul>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="cost">
+                <h3>5. Cost Management Tools</h3>
+            </label>
+            <ul>
+                <li><strong>Cost Explorer:</strong> Visualize usage patterns. "Why is my bill high?"</li>
+                <li><strong>Budgets:</strong> Set alarms. "Email me if I exceed $100".</li>
+                <li><strong>Compute Optimizer:</strong> Machine learning recommendations ("Your EC2 is underutilized,
+                    switch to t3.micro").</li>
+            </ul>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="analytics">
+                <h3>6. Analytics Services</h3>
+            </label>
+            <ul>
+                <li><strong>Athena:</strong> Serverless SQL queries on S3 data.</li>
+                <li><strong>Glue:</strong> ETL (Extract, Transform, Load). Prepares data for analytics.</li>
+                <li><strong>EMR (Elastic MapReduce):</strong> Big Data processing (Hadoop/Spark).</li>
+            </ul>
+        </section>
+
+        <div class="navigation-footer">
+            <a href="module7-serverless.html" class="nav-btn">← Previous Module</a>
+            <a href="module9-architecture.html" class="nav-btn">Next Module: Architecture →</a>
+        </div>
+
+    </main>
+
+    <script src="../js/app.js"></script>
+</body>
+
+</html>

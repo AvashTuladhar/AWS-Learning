@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 3: Storage | AWS SAA-C03</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .topic-section {
+            margin-bottom: 2rem;
+            border-left: 3px solid #333;
+            padding-left: 1.5rem;
+        }
+
+        .topic-section h3 {
+            color: var(--accent-color);
+        }
+
+        .key-takeaway {
+            background: rgba(0, 161, 201, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            border: 1px solid var(--accent-color);
+        }
+
+        .completed-topic {
+            opacity: 0.6;
+        }
+
+        .checkbox-wrapper {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .navigation-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4rem;
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+        }
+
+        .nav-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary-color);
+        }
+
+        /* Comparison Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        th,
+        td {
+            border: 1px solid #444;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #333;
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+
+<body data-module-id="module3">
+
+    <nav class="sidebar">
+        <div class="logo">
+            <span>Serverless</span>Mentor
+        </div>
+        <ul class="nav-links">
+            <li><a href="../index.html">Dashboard</a></li>
+            <li><a href="module1-security.html">1. IAM & Security</a></li>
+            <li><a href="module2-compute.html">2. EC2 & Compute</a></li>
+            <li><a href="module3-storage.html" class="active">3. Storage</a></li>
+            <li><a href="module4-databases.html">4. Databases</a></li>
+            <li><a href="module5-networking.html">5. VPC & Networking</a></li>
+            <li><a href="module6-ha-scaling.html">6. HA & Scaling</a></li>
+            <li><a href="module7-serverless.html">7. Serverless</a></li>
+            <li><a href="module8-management.html">8. Management</a></li>
+            <li><a href="module9-architecture.html">9. Architecture</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <header>
+            <h1>Module 3: Storage</h1>
+            <p>Object, Block, and File storage options in the cloud.</p>
+        </header>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="s3-classes">
+                <h3>1. S3 Storage Classes</h3>
+            </label>
+            <p>Amazon Simple Storage Service (S3) is for <strong>Object Storage</strong> (files, images, backups).</p>
+            <ul>
+                <li><strong>S3 Standard:</strong> General purpose, frequent access.</li>
+                <li><strong>S3 Standard-IA:</strong> Infrequent Access. Cheaper storage, retrieval fee.</li>
+                <li><strong>S3 Intelligent-Tiering:</strong> Moves objects between tiers automatically using AI. No
+                    retrieval fees.</li>
+                <li><strong>S3 Glacier:</strong> Archival. Retrieval times minutes to hours.</li>
+                <li><strong>S3 Glacier Deep Archive:</strong> Lowest cost. Retrieval ~12 hours.</li>
+            </ul>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="s3-security">
+                <h3>2. S3 Security & Features</h3>
+            </label>
+            <ul>
+                <li><strong>Bucket Policies:</strong> JSON based, global access control (e.g., "Allow Public Read").
+                </li>
+                <li><strong>Encryption:</strong> Server-side (SSE-S3, SSE-KMS, SSE-C) or Client-side.</li>
+                <li><strong>Versioning:</strong> Protects against accidental deletes. Required for Replication.</li>
+                <li><strong>Lifecycle Rules:</strong> Automate moving objects to cheaper tiers (e.g., "Move to Glacier
+                    after 30 days").</li>
+                <li><strong>Replication (CRR/SRR):</strong> Async copy to another bucket/region.</li>
+            </ul>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="storage-gateway">
+                <h3>3. Storage Gateway</h3>
+            </label>
+            <p>Hybrid cloud storage service connecting on-premise apps to AWS.</p>
+            <ul>
+                <li><strong>File Gateway (S3):</strong> NFS/SMB interface to S3.</li>
+                <li><strong>Volume Gateway (EBS):</strong> Block storage. "Cached" (keep active data on-prem) or
+                    "Stored" (full backup to AWS).</li>
+                <li><strong>Tape Gateway:</strong> Virtual Tape Library (VTL) to Glacier.</li>
+            </ul>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="efs-fsx">
+                <h3>4. EFS vs FSx</h3>
+            </label>
+            <p>Managed File Systems (NFS/SMB).</p>
+            <table>
+                <tr>
+                    <th>Service</th>
+                    <th>Protocol</th>
+                    <th>OS</th>
+                    <th>Use Case</th>
+                </tr>
+                <tr>
+                    <td><strong>EFS</strong></td>
+                    <td>NFS</td>
+                    <td>Linux</td>
+                    <td>Web content, shared home verify_directories, Multi-AZ.</td>
+                </tr>
+                <tr>
+                    <td><strong>FSx for Windows</strong></td>
+                    <td>SMB</td>
+                    <td>Windows</td>
+                    <td>Windows native apps, AD integration.</td>
+                </tr>
+                <tr>
+                    <td><strong>FSx for Lustre</strong></td>
+                    <td>Lustre</td>
+                    <td>Linux</td>
+                    <td>HPC, Machine Learning, Video Processing.</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="snow">
+                <h3>5. Snow Family</h3>
+            </label>
+            <p>Physical devices to migrate petabytes of data.</p>
+            <ul>
+                <li><strong>Snowcone:</strong> 8TB. Rugged, portable.</li>
+                <li><strong>Snowball Edge:</strong> 80TB. Storage or Compute optimized.</li>
+                <li><strong>Snowmobile:</strong> 100PB. Current semi-truck container.</li>
+            </ul>
+        </section>
+
+        <div class="navigation-footer">
+            <a href="module2-compute.html" class="nav-btn">← Previous Module</a>
+            <a href="module4-databases.html" class="nav-btn">Next Module: Databases →</a>
+        </div>
+
+    </main>
+
+    <script src="../js/app.js"></script>
+</body>
+
+</html>

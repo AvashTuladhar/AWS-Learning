@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 4: Databases | AWS SAA-C03</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .topic-section {
+            margin-bottom: 2rem;
+            border-left: 3px solid #333;
+            padding-left: 1.5rem;
+        }
+
+        .topic-section h3 {
+            color: var(--accent-color);
+        }
+
+        .key-takeaway {
+            background: rgba(0, 161, 201, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            border: 1px solid var(--accent-color);
+        }
+
+        .completed-topic {
+            opacity: 0.6;
+        }
+
+        .checkbox-wrapper {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .navigation-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4rem;
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+        }
+
+        .nav-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary-color);
+        }
+
+        /* Comparison Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        th,
+        td {
+            border: 1px solid #444;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #333;
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+
+<body data-module-id="module4">
+
+    <nav class="sidebar">
+        <div class="logo">
+            <span>Serverless</span>Mentor
+        </div>
+        <ul class="nav-links">
+            <li><a href="../index.html">Dashboard</a></li>
+            <li><a href="module1-security.html">1. IAM & Security</a></li>
+            <li><a href="module2-compute.html">2. EC2 & Compute</a></li>
+            <li><a href="module3-storage.html">3. Storage</a></li>
+            <li><a href="module4-databases.html" class="active">4. Databases</a></li>
+            <li><a href="module5-networking.html">5. VPC & Networking</a></li>
+            <li><a href="module6-ha-scaling.html">6. HA & Scaling</a></li>
+            <li><a href="module7-serverless.html">7. Serverless</a></li>
+            <li><a href="module8-management.html">8. Management</a></li>
+            <li><a href="module9-architecture.html">9. Architecture</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <header>
+            <h1>Module 4: Databases</h1>
+            <p>From Relational to NoSQL, choosing the right tool for the job.</p>
+        </header>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="rds">
+                <h3>1. Amazon RDS (Relational Database Service)</h3>
+            </label>
+            <p>Managed SQL (Postgres, MySQL, MariaDB, Oracle, SQL Server).</p>
+            <ul>
+                <li><strong>Multi-AZ:</strong> Synchronous replication. For Disaster Recovery (High Availability). NOT
+                    for performance.</li>
+                <li><strong>Read Replicas:</strong> Asynchronous replication. For scalability (offload reads). Can be
+                    cross-region.</li>
+            </ul>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="aurora">
+                <h3>2. Amazon Aurora</h3>
+            </label>
+            <p>AWS-proprietary relational DB (MySQL/Postgres compatible).</p>
+            <ul>
+                <li><strong>Architecture:</strong> Storage grows automatically in 10GB chunks (up to 128TB). 6 copies of
+                    data across 3 AZs.</li>
+                <li><strong>Aurora Serverless:</strong> Auto-scaling on demand (good for infrequent/spiky workloads).
+                </li>
+                <li><strong>Aurora Global Database:</strong> Replicate across regions with <1s latency.</li>
+            </ul>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="dynamodb">
+                <h3>3. Amazon DynamoDB</h3>
+            </label>
+            <p>Fully managed NoSQL (Key-Value/Document). Serverless.</p>
+            <ul>
+                <li><strong>Capacity Modes:</strong> Provisioned (specify RCU/WCU) or On-Demand (pay per request).</li>
+                <li><strong>DAX (DynamoDB Accelerator):</strong> In-memory cache for DynamoDB. Microsecond latency.</li>
+                <li><strong>Global Tables:</strong> Multi-region, multi-master replication.</li>
+                <li><strong>Streams:</strong> Trigger Lambda functions on item changes.</li>
+            </ul>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="elasticache">
+                <h3>4. Amazon ElastiCache</h3>
+            </label>
+            <p>Managed Redis or Memcached.</p>
+            <table>
+                <tr>
+                    <th>Redis</th>
+                    <th>Memcached</th>
+                </tr>
+                <tr>
+                    <td>Complex data structures (Sets, Lists)</td>
+                    <td>Simple Key-Value</td>
+                </tr>
+                <tr>
+                    <td>Multi-AZ, Backup/Restore</td>
+                    <td>No persistence, pure cache</td>
+                </tr>
+                <tr>
+                    <td>Highly Available</td>
+                    <td>Multi-threaded (partitioned)</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="redshift">
+                <h3>5. Redshift (Data Warehousing)</h3>
+            </label>
+            <p>OLAP (Online Analytical Processing). Columnar storage. Petabyte scale.</p>
+            <p>Use <strong>Redshift Spectrum</strong> to query data directly in S3 without loading it.</p>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="dms">
+                <h3>6. DMS (Database Migration Service)</h3>
+            </label>
+            <p>Migrate DBs to AWS securely. Source DB remains fully operational during migration.</p>
+            <p>Supports Homogeneous (Oracle to Oracle) and Heterogeneous (Oracle to Aurora) migrations (uses Schema
+                Conversion Tool - SCT).</p>
+        </section>
+
+        <div class="navigation-footer">
+            <a href="module3-storage.html" class="nav-btn">← Previous Module</a>
+            <a href="module5-networking.html" class="nav-btn">Next Module: VPC & Networking →</a>
+        </div>
+
+    </main>
+
+    <script src="../js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 9: Well-Architected | AWS SAA-C03</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .topic-section {
+            margin-bottom: 2rem;
+            border-left: 3px solid #333;
+            padding-left: 1.5rem;
+        }
+
+        .topic-section h3 {
+            color: var(--accent-color);
+        }
+
+        .key-takeaway {
+            background: rgba(0, 161, 201, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            border: 1px solid var(--accent-color);
+        }
+
+        .completed-topic {
+            opacity: 0.6;
+        }
+
+        .checkbox-wrapper {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .navigation-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4rem;
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+        }
+
+        .nav-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary-color);
+        }
+
+        .congrats {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem;
+            background: var(--secondary-color);
+            border-radius: 10px;
+            border: 1px solid var(--primary-color);
+        }
+
+        .congrats h2 {
+            color: var(--primary-color);
+            border: none;
+        }
+    </style>
+</head>
+
+<body data-module-id="module9">
+
+    <nav class="sidebar">
+        <div class="logo">
+            <span>Serverless</span>Mentor
+        </div>
+        <ul class="nav-links">
+            <li><a href="../index.html">Dashboard</a></li>
+            <li><a href="module1-security.html">1. IAM & Security</a></li>
+            <li><a href="module2-compute.html">2. EC2 & Compute</a></li>
+            <li><a href="module3-storage.html">3. Storage</a></li>
+            <li><a href="module4-databases.html">4. Databases</a></li>
+            <li><a href="module5-networking.html">5. VPC & Networking</a></li>
+            <li><a href="module6-ha-scaling.html">6. HA & Scaling</a></li>
+            <li><a href="module7-serverless.html">7. Serverless</a></li>
+            <li><a href="module8-management.html">8. Management</a></li>
+            <li><a href="module9-architecture.html" class="active">9. Architecture</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <header>
+            <h1>Module 9: The Well-Architected Framework</h1>
+            <p>The 6 Pillars of architectural excellence.</p>
+        </header>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="operational">
+                <h3>1. Operational Excellence</h3>
+            </label>
+            <p>Run and monitor systems to deliver business value.</p>
+            <ul>
+                <li><strong>Design Principle:</strong> Perform operations as code. Annotate documentation. Make
+                    frequent, small, reversible changes.</li>
+            </ul>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="security">
+                <h3>2. Security</h3>
+            </label>
+            <p>Protect information, systems, and assets.</p>
+            <ul>
+                <li><strong>Design Principle:</strong> Apply security at all layers. Enable traceability. Automate
+                    security best practices.</li>
+            </ul>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="reliability">
+                <h3>3. Reliability</h3>
+            </label>
+            <p>Recover from failures and mitigate disruption.</p>
+            <ul>
+                <li><strong>Design Principle:</strong> Test recovery procedures. Automatically recover from failure.
+                    Scale horizontally.</li>
+            </ul>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="performance">
+                <h3>4. Performance Efficiency</h3>
+            </label>
+            <p>Use computing resources efficiently.</p>
+            <ul>
+                <li><strong>Design Principle:</strong> Democratize advanced technologies. Go global in minutes. Use
+                    serverless architectures.</li>
+            </ul>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="cost">
+                <h3>5. Cost Optimization</h3>
+            </label>
+            <p>Avoid unnecessary costs.</p>
+            <ul>
+                <li><strong>Design Principle:</strong> Adopt a consumption model. Measure overall efficiency. Stop
+                    spending money on undifferentiated heavy lifting.</li>
+            </ul>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="sustainability">
+                <h3>6. Sustainability</h3>
+            </label>
+            <p>Minimize environmental impact.</p>
+            <ul>
+                <li><strong>Design Principle:</strong> Understand your impact. Maximize utilization. Anticipate and
+                    adopt new, more efficient hardware and software offerings.</li>
+            </ul>
+        </section>
+
+        <div class="congrats">
+            <h2>🎉 Course Completed!</h2>
+            <p>You have reviewed all the major topics for the SAA-C03 Exam.</p>
+            <p>Go back to the dashboard to see your 100% progress!!</p>
+            <a href="../index.html" class="nav-btn" style="margin-top: 1rem; display: inline-block;">Back to
+                Dashboard</a>
+        </div>
+
+    </main>
+
+    <script src="../js/app.js"></script>
+</body>
+
+</html>

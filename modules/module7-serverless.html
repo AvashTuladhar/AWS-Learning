@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 7: Serverless | AWS SAA-C03</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .topic-section {
+            margin-bottom: 2rem;
+            border-left: 3px solid #333;
+            padding-left: 1.5rem;
+        }
+
+        .topic-section h3 {
+            color: var(--accent-color);
+        }
+
+        .key-takeaway {
+            background: rgba(0, 161, 201, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            border: 1px solid var(--accent-color);
+        }
+
+        .completed-topic {
+            opacity: 0.6;
+        }
+
+        .checkbox-wrapper {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .navigation-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4rem;
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+        }
+
+        .nav-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary-color);
+        }
+    </style>
+</head>
+
+<body data-module-id="module7">
+
+    <nav class="sidebar">
+        <div class="logo">
+            <span>Serverless</span>Mentor
+        </div>
+        <ul class="nav-links">
+            <li><a href="../index.html">Dashboard</a></li>
+            <li><a href="module1-security.html">1. IAM & Security</a></li>
+            <li><a href="module2-compute.html">2. EC2 & Compute</a></li>
+            <li><a href="module3-storage.html">3. Storage</a></li>
+            <li><a href="module4-databases.html">4. Databases</a></li>
+            <li><a href="module5-networking.html">5. VPC & Networking</a></li>
+            <li><a href="module6-ha-scaling.html">6. HA & Scaling</a></li>
+            <li><a href="module7-serverless.html" class="active">7. Serverless</a></li>
+            <li><a href="module8-management.html">8. Management</a></li>
+            <li><a href="module9-architecture.html">9. Architecture</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <header>
+            <h1>Module 7: Serverless</h1>
+            <p>Focus on your code, not the infrastructure.</p>
+        </header>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="lambda">
+                <h3>1. AWS Lambda</h3>
+            </label>
+            <p>Run code without provisioning servers. Pay only for compute time.</p>
+            <ul>
+                <li><strong>Limits:</strong> 15 minute max runtime. 10GB RAM max.</li>
+                <li><strong>Triggers:</strong> S3 (file upload), DynamoDB (Streams), API Gateway (HTTP), CloudWatch
+                    (Scheduled).</li>
+                <li><strong>Versions/Aliases:</strong> $LATEST, DEV, PROD aliases for blue/green deployment.</li>
+            </ul>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="api-gateway">
+                <h3>2. API Gateway</h3>
+            </label>
+            <p>Create, publish, maintain, and monitor APIs.</p>
+            <ul>
+                <li><strong>Endpoint Types:</strong> Edge-Optimized (Global clients), Regional (Same region clients),
+                    Private (VPC only).</li>
+                <li><strong>Features:</strong> Caching, Throttling (rate limits), API Keys, Authentication
+                    (Cognito/IAM).</li>
+            </ul>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="sqs">
+                <h3>3. SQS (Simple Queue Service)</h3>
+            </label>
+            <p>Decouple applications. Asynchronous messaging.</p>
+            <ul>
+                <li><strong>Standard Queue:</strong> Unlimited throughput. At-least-once delivery. Best effort ordering.
+                </li>
+                <li><strong>FIFO Queue:</strong> Exactly-once processing. Strict ordering. 300/s TPS limit (lower than
+                    standard).</li>
+            </ul>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="sns">
+                <h3>4. SNS (Simple Notification Service)</h3>
+            </label>
+            <p>Pub/Sub messaging. "Fan-out" architecture.</p>
+            <p>Send messages to Email, SMS, SQS, Lambda, HTTP.</p>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="kinesis">
+                <h3>5. Kinesis</h3>
+            </label>
+            <p>Real-time streaming data.</p>
+            <ul>
+                <li><strong>Data Streams:</strong> Ingest massive streams (logs, IoT). Manual scaling (shards).</li>
+                <li><strong>Firehose:</strong> Load streams into S3, Redshift, ElasticSearch. Fully managed.</li>
+            </ul>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="containers">
+                <h3>6. Containers (ECS/EKS/Fargate)</h3>
+            </label>
+            <ul>
+                <li><strong>ECS (Elastic Container Service):</strong> AWS proprietary container orchestration.</li>
+                <li><strong>EKS (Elastic Kubernetes Service):</strong> Managed Kubernetes.</li>
+                <li><strong>Fargate:</strong> Serverless launch type for ECS/EKS. No EC2 to manage.</li>
+                <li><strong>ECR (Elastic Container Registry):</strong> Store Docker images.</li>
+            </ul>
+        </section>
+
+        <div class="navigation-footer">
+            <a href="module6-ha-scaling.html" class="nav-btn">← Previous Module</a>
+            <a href="module8-management.html" class="nav-btn">Next Module: Management →</a>
+        </div>
+
+    </main>
+
+    <script src="../js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 6: HA & Scaling | AWS SAA-C03</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .topic-section {
+            margin-bottom: 2rem;
+            border-left: 3px solid #333;
+            padding-left: 1.5rem;
+        }
+
+        .topic-section h3 {
+            color: var(--accent-color);
+        }
+
+        .key-takeaway {
+            background: rgba(0, 161, 201, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            border: 1px solid var(--accent-color);
+        }
+
+        .completed-topic {
+            opacity: 0.6;
+        }
+
+        .checkbox-wrapper {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .navigation-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4rem;
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+        }
+
+        .nav-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary-color);
+        }
+    </style>
+</head>
+
+<body data-module-id="module6">
+
+    <nav class="sidebar">
+        <div class="logo">
+            <span>Serverless</span>Mentor
+        </div>
+        <ul class="nav-links">
+            <li><a href="../index.html">Dashboard</a></li>
+            <li><a href="module1-security.html">1. IAM & Security</a></li>
+            <li><a href="module2-compute.html">2. EC2 & Compute</a></li>
+            <li><a href="module3-storage.html">3. Storage</a></li>
+            <li><a href="module4-databases.html">4. Databases</a></li>
+            <li><a href="module5-networking.html">5. VPC & Networking</a></li>
+            <li><a href="module6-ha-scaling.html" class="active">6. HA & Scaling</a></li>
+            <li><a href="module7-serverless.html">7. Serverless</a></li>
+            <li><a href="module8-management.html">8. Management</a></li>
+            <li><a href="module9-architecture.html">9. Architecture</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <header>
+            <h1>Module 6: HA & Scaling</h1>
+            <p>Designing Resilient and Fault-Tolerant Architectures.</p>
+        </header>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="asg">
+                <h3>1. Auto Scaling Groups (ASG)</h3>
+            </label>
+            <p>Automatically adjust capacity to maintain steady, predictable performance at the lowest possible cost.
+            </p>
+            <ul>
+                <li><strong>Launch Template:</strong> Defines what to launch (AMI, Instance Type, Key Pair). Replaces
+                    legacy Launch Configurations.</li>
+                <li><strong>Scaling Policies:</strong>
+                    <ul>
+                        <li><em>Target Tracking:</em> "Keep CPU at 50%"</li>
+                        <li><em>Simple/Step:</em> "Add 2 units if alarm triggers"</li>
+                        <li><em>Scheduled:</em> "Scale out at 9 AM every Monday"</li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="ha-ft">
+                <h3>2. High Availability (HA) vs Fault Tolerance</h3>
+            </label>
+            <p><strong>High Availability:</strong> System remains operational for long periods (e.g., Multi-AZ RDS).
+                Minimal downtime.</p>
+            <p><strong>Fault Tolerance:</strong> System continues despite failure of components (e.g., S3). Zero
+                downtime.</p>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="dr">
+                <h3>3. Disaster Recovery (DR) Strategies</h3>
+            </label>
+            <p>Ordered by Cost and Recovery Time (RPO/RTO).</p>
+            <ol>
+                <li><strong>Backup & Restore:</strong> Cheapest. High RTO/RPO. Restore from S3/Glacier.</li>
+                <li><strong>Pilot Light:</strong> Critical core elements running (DB), app servers off. fast spin up.
+                </li>
+                <li><strong>Warm Standby:</strong> Scaled down version running always. Scale up in disaster.</li>
+                <li><strong>Multi-Site Active/Active:</strong> Most expensive. Zero downtime. Traffic routed to both
+                    regions.</li>
+            </ol>
+            <div class="key-takeaway">
+                <strong>RPO (Recovery Point Objective):</strong> How much data loss is acceptable? (Time)<br>
+                <strong>RTO (Recovery Time Objective):</strong> How long until we are back online?
+            </div>
+        </section>
+
+        <div class="navigation-footer">
+            <a href="module5-networking.html" class="nav-btn">← Previous Module</a>
+            <a href="module7-serverless.html" class="nav-btn">Next Module: Serverless →</a>
+        </div>
+
+    </main>
+
+    <script src="../js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 5: VPC & Networking | AWS SAA-C03</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .topic-section {
+            margin-bottom: 2rem;
+            border-left: 3px solid #333;
+            padding-left: 1.5rem;
+        }
+
+        .topic-section h3 {
+            color: var(--accent-color);
+        }
+
+        .key-takeaway {
+            background: rgba(0, 161, 201, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            border: 1px solid var(--accent-color);
+        }
+
+        .completed-topic {
+            opacity: 0.6;
+        }
+
+        .checkbox-wrapper {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .navigation-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4rem;
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+        }
+
+        .nav-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary-color);
+        }
+
+        /* Comparison Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        th,
+        td {
+            border: 1px solid #444;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #333;
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+
+<body data-module-id="module5">
+
+    <nav class="sidebar">
+        <div class="logo">
+            <span>Serverless</span>Mentor
+        </div>
+        <ul class="nav-links">
+            <li><a href="../index.html">Dashboard</a></li>
+            <li><a href="module1-security.html">1. IAM & Security</a></li>
+            <li><a href="module2-compute.html">2. EC2 & Compute</a></li>
+            <li><a href="module3-storage.html">3. Storage</a></li>
+            <li><a href="module4-databases.html">4. Databases</a></li>
+            <li><a href="module5-networking.html" class="active">5. VPC & Networking</a></li>
+            <li><a href="module6-ha-scaling.html">6. HA & Scaling</a></li>
+            <li><a href="module7-serverless.html">7. Serverless</a></li>
+            <li><a href="module8-management.html">8. Management</a></li>
+            <li><a href="module9-architecture.html">9. Architecture</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <header>
+            <h1>Module 5: VPC & Networking</h1>
+            <p>Virtual Private Cloud: Your isolated network in the cloud.</p>
+        </header>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="vpc-basics">
+                <h3>1. VPC Fundamentals</h3>
+            </label>
+            <ul>
+                <li><strong>VPC (Virtual Private Cloud):</strong> Logic isolated section of AWS. Max 5 per region.</li>
+                <li><strong>Subnets:</strong> Divide VPC IP range. Mapped to 1 AZ. Public vs Private.</li>
+                <li><strong>Route Tables:</strong> Define traffic rules.</li>
+                <li><strong>IGW (Internet Gateway):</strong> Allows access to/from Internet. One per VPC.</li>
+            </ul>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="nat">
+                <h3>2. NAT Gateway vs NAT Instance</h3>
+            </label>
+            <p>Allows Private Subnet instances to access the internet (downloads/updates) but blocks incoming traffic.
+            </p>
+            <table>
+                <tr>
+                    <th>NAT Gateway</th>
+                    <th>NAT Instance</th>
+                </tr>
+                <tr>
+                    <td>Managed by AWS</td>
+                    <td>Self-managed EC2</td>
+                </tr>
+                <tr>
+                    <td>Highly Available within AZ</td>
+                    <td>Not HA by default</td>
+                </tr>
+                <tr>
+                    <td>Scales automatically</td>
+                    <td>Manual scaling</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="security-layers">
+                <h3>3. Security Groups vs NACLs</h3>
+            </label>
+            <ul>
+                <li><strong>Security Groups:</strong> Instance level. Stateful (Return traffic automatically allowed).
+                    Default: Deny All inbound, Allow All outbound.</li>
+                <li><strong>NACLs (Network ACLs):</strong> Subnet level. Stateless (Must explicitly allow return
+                    traffic). Supports ALLOW and DENY rules.</li>
+            </ul>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="peering-transit">
+                <h3>4. Peering & Transit Gateway</h3>
+            </label>
+            <ul>
+                <li><strong>VPC Peering:</strong> Connect 2 VPCs. Non-transitive (A<->B, B<->C does NOT mean A<->C).
+                </li>
+                <li><strong>Transit Gateway:</strong> Hub-and-spoke model. Connects thousands of VPCs and on-premise
+                    networks. Transitive.</li>
+            </ul>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="vpn-dx">
+                <h3>5. VPN & Direct Connect</h3>
+            </label>
+            <ul>
+                <li><strong>Site-to-Site VPN:</strong> Over public internet. Encrypted. Quick to set up.</li>
+                <li><strong>Direct Connect (DX):</strong> Dedicated physical fiber connection. Consistent performance.
+                    Expensive, takes time (weeks).</li>
+            </ul>
+        </section>
+
+        <section class="topic-section">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" class="topic-check" value="route53-cfr">
+                <h3>6. Global Networking</h3>
+            </label>
+            <p><strong>Route 53:</strong> Managed DNS. Routing policies: Simple, Weighted, Latency, Failover,
+                Geolocation.</p>
+            <p><strong>CloudFront:</strong> Content Delivery Network (CDN). Caches content at Edge Locations. Supports
+                DDoS protection (Shield).</p>
+            <p><strong>Global Accelerator:</strong> Uses AWS backbone network to route user traffic to nearest endpoint.
+                Good for non-HTTP (UDP/gaming/VoIP).</p>
+        </section>
+
+        <div class="navigation-footer">
+            <a href="module4-databases.html" class="nav-btn">← Previous Module</a>
+            <a href="module6-ha-scaling.html" class="nav-btn">Next Module: HA & Scaling →</a>
+        </div>
+
+    </main>
+
+    <script src="../js/app.js"></script>
+</body>
+
+</html>
