@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Solution Architect Associate | Course Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="logo">
+            <span>Serverless</span>Mentor
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Dashboard</a></li>
+            <li><a href="modules/module1-security.html">1. IAM & Security</a></li>
+            <li><a href="modules/module2-compute.html">2. EC2 & Compute</a></li>
+            <li><a href="modules/module3-storage.html">3. Storage</a></li>
+            <li><a href="modules/module4-databases.html">4. Databases</a></li>
+            <li><a href="modules/module5-networking.html">5. VPC & Networking</a></li>
+            <li><a href="modules/module6-ha-scaling.html">6. HA & Scaling</a></li>
+            <li><a href="modules/module7-serverless.html">7. Serverless</a></li>
+            <li><a href="modules/module8-management.html">8. Management</a></li>
+            <li><a href="modules/module9-architecture.html">9. Architecture</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header>
+            <h1>Welcome to Your AWS Journey</h1>
+            <p>Master the SAA-C03 Exam with this structured mentorship course.</p>
+        </header>
+
+        <!-- Overall Progress -->
+        <section class="progress-container">
+            <div class="progress-text">
+                <h3>Current Progress</h3>
+                <p>You are <span id="progress-percent">0%</span> Complete</p>
+                <div class="progress-bar-bg">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+            <div>
+                <h3>Goal</h3>
+                <p>SAA-C03 Certified</p>
+            </div>
+        </section>
+
+        <!-- Course Grid -->
+        <section>
+            <h2>Course Modules</h2>
+            <div class="module-grid">
+                
+                <a href="modules/module1-security.html" class="card" data-id="module1">
+                    <div>
+                        <span class="status-badge">Not Started</span>
+                        <h3>1. IAM & Security</h3>
+                        <p>Identity, Permissions, Encryption, and Compliance.</p>
+                    </div>
+                    <small>6 Topics</small>
+                </a>
+
+                <a href="modules/module2-compute.html" class="card" data-id="module2">
+                    <div>
+                        <span class="status-badge">Not Started</span>
+                        <h3>2. EC2 & Compute</h3>
+                        <p>Instances, AMIs, Purchasing Options, and ELB.</p>
+                    </div>
+                    <small>6 Topics</small>
+                </a>
+
+                <a href="modules/module3-storage.html" class="card" data-id="module3">
+                    <div>
+                        <span class="status-badge">Not Started</span>
+                        <h3>3. Storage</h3>
+                        <p>S3, EFS, FSx, and Data Migration.</p>
+                    </div>
+                    <small>6 Topics</small>
+                </a>
+
+                <a href="modules/module4-databases.html" class="card" data-id="module4">
+                    <div>
+                        <span class="status-badge">Not Started</span>
+                        <h3>4. Databases</h3>
+                        <p>RDS, Aurora, DynamoDB, ElastiCache.</p>
+                    </div>
+                    <small>6 Topics</small>
+                </a>
+
+                <a href="modules/module5-networking.html" class="card" data-id="module5">
+                    <div>
+                        <span class="status-badge">Not Started</span>
+                        <h3>5. VPC & Networking</h3>
+                        <p>Subnets, Routing, VPN, Direct Connect.</p>
+                    </div>
+                    <small>8 Topics</small>
+                </a>
+
+                <a href="modules/module6-ha-scaling.html" class="card" data-id="module6">
+                    <div>
+                        <span class="status-badge">Not Started</span>
+                        <h3>6. HA & Scaling</h3>
+                        <p>Auto Scaling, Disaster Recovery Strategies.</p>
+                    </div>
+                    <small>3 Topics</small>
+                </a>
+
+                <a href="modules/module7-serverless.html" class="card" data-id="module7">
+                    <div>
+                        <span class="status-badge">Not Started</span>
+                        <h3>7. Serverless</h3>
+                        <p>Lambda, API Gateway, SQS, SNS, Kinesis.</p>
+                    </div>
+                    <small>7 Topics</small>
+                </a>
+
+                <a href="modules/module8-management.html" class="card" data-id="module8">
+                    <div>
+                        <span class="status-badge">Not Started</span>
+                        <h3>8. Analytics & Mgmt</h3>
+                        <p>CloudWatch, Config, Cost Explorer, Athena.</p>
+                    </div>
+                    <small>6 Topics</small>
+                </a>
+
+                 <a href="modules/module9-architecture.html" class="card" data-id="module9">
+                    <div>
+                        <span class="status-badge">Not Started</span>
+                        <h3>9. Well-Architected</h3>
+                        <p>The 6 Pillars of the Framework.</p>
+                    </div>
+                    <small>6 Topics</small>
+                </a>
+
+            </div>
+        </section>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
